@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <LangVersion>15.0</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -13,16 +13,6 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IsAotCompatible>false</IsAotCompatible>
     <NoWarn>$(NoWarn);IL2026;IL2087;IL2091;IL3050;IL3051;IL2075</NoWarn>
-  </PropertyGroup>
-  <!-- 
-  Needed to unblock this error for dontet 9: 
-  CSC : error AD0001: Analyzer 'ILLink.RoslynAnalyzer.DynamicallyAccessedMembersAnalyzer' threw an 
-  exception of type 'System.InvalidCastException' with message 'Unable to cast object of type 
-  'Microsoft.CodeAnalysis.CSharp.Symbols.PublicModel.NonErrorNamedTypeSymbol' to type 
-  Microsoft.CodeAnalysis.IMethodSymbol'.'.
-  -->
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net9.0'">
-    <NoWarn>$(NoWarn);AD0001</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="MinimalLambda.Testing.UnitTests"/>

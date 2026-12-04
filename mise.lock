@@ -12,16 +12,6 @@ version = "10.0.404"
 backend = "core:dotnet"
 specifiers = ["10"]
 
-[[tools.dotnet]]
-version = "9.0.321"
-backend = "core:dotnet"
-specifiers = ["9"]
-
-[[tools.dotnet]]
-version = "8.0.428"
-backend = "core:dotnet"
-specifiers = ["8"]
-
 [[tools.node]]
 version = "24.22.3"
 backend = "core:node"

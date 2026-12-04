@@ -1,4 +1,3 @@
-#if MINIMALLAMBDA_DURABLE
 using AwesomeAssertions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -210,4 +209,3 @@ public class DurableHandlerDiscoveryTests
             .Single(invocation =>
                 invocation.Expression.ToString().EndsWith(methodName, StringComparison.Ordinal));
 }
-#endif

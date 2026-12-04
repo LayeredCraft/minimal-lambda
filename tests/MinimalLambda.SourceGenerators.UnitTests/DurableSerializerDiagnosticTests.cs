@@ -1,4 +1,3 @@
-#if MINIMALLAMBDA_DURABLE
 using AwesomeAssertions;
 
 namespace MinimalLambda.SourceGenerators.UnitTests;
@@ -34,4 +33,3 @@ public class DurableSerializerDiagnosticTests
         driver.GetRunResult().Diagnostics.Should().BeEmpty();
     }
 }
-#endif

@@ -2,9 +2,7 @@ using MinimalLambda.EventProcessing;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 using Amazon.Lambda.Core;
-#if MINIMALLAMBDA_DURABLE
 using Amazon.Lambda.DurableExecution;
-#endif
 using Amazon.Lambda.RuntimeSupport;
 using Amazon.Lambda.Serialization.SystemTextJson;
 using AwesomeAssertions;
@@ -147,12 +145,8 @@ internal static class GeneratorTestHelpers
         [
 #if NET11_0_OR_GREATER
             .. Net110.References.All.ToList(),
-#elif NET10_0
-            .. Net100.References.All.ToList(),
-#elif NET9_0
-            .. Net90.References.All.ToList(),
 #else
-            .. Net80.References.All.ToList(),
+            .. Net100.References.All.ToList(),
 #endif
             MetadataReference.CreateFromFile(typeof(LambdaApplication).Assembly.Location),
             MetadataReference.CreateFromFile(typeof(EventHandlerOptions).Assembly.Location),
@@ -167,7 +161,6 @@ internal static class GeneratorTestHelpers
             MetadataReference.CreateFromFile(typeof(ILambdaInvocationContext).Assembly.Location),
         ];
 
-#if MINIMALLAMBDA_DURABLE
         if (includeDurableReferences)
         {
             references.Add(
@@ -177,7 +170,6 @@ internal static class GeneratorTestHelpers
             references.Add(
                 MetadataReference.CreateFromFile(typeof(IDurableContext).Assembly.Location));
         }
-#endif
 
         var compilationOptions = new CSharpCompilationOptions(
             OutputKind.ConsoleApplication,

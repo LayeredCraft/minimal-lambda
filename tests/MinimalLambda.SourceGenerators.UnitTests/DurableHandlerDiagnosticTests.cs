@@ -1,4 +1,3 @@
-#if MINIMALLAMBDA_DURABLE
 using AwesomeAssertions;
 using Microsoft.CodeAnalysis;
 using MinimalLambda.SourceGenerators.Models;
@@ -493,4 +492,3 @@ public class DurableHandlerDiagnosticTests
         return driver.GetRunResult().Diagnostics.ToArray();
     }
 }
-#endif

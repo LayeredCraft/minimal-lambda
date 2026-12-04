@@ -19,7 +19,7 @@ Before starting, ensure you've completed the [Installation](installation.md) gui
 
 - `MinimalLambda` NuGet package installed
 - Project file properly configured
-- .NET 8 SDK installed
+- .NET 10 SDK installed
 
 ## Step 1: Define Your Models
 
