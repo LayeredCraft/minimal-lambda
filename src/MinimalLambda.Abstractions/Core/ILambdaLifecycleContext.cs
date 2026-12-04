@@ -38,7 +38,7 @@ public interface ILambdaLifecycleContext
     /// <summary>Gets the runtime identifier, or <c>null</c> if not set.</summary>
     /// <remarks>
     ///     This value is read from the <c>AWS_EXECUTION_ENV</c> environment variable, which is
-    ///     prefixed by <c>AWS_Lambda_</c> (for example, <c>AWS_Lambda_dotnet8</c>). This environment
+    ///     prefixed by <c>AWS_Lambda_</c> (for example, <c>AWS_Lambda_dotnet10</c>). This environment
     ///     variable is not defined for OS-only runtimes.
     /// </remarks>
     string? ExecutionEnvironment { get; }

@@ -15,7 +15,7 @@ Follow root `AGENTS.md`:
 ## Commands
 
 The repository requires the stable .NET 11 SDK, version 11.0.100 or later.
-Libraries target .NET 8, 9, 10, and 11; Durable Execution targets .NET 10.
+Libraries target .NET 10 and 11; Durable Execution targets .NET 10.
 
 For a new checkout on a developer workstation or in an AI agent's remote development environment,
 use mise 2026.11.8 or later:
@@ -28,7 +28,7 @@ mise exec -- dotnet build --configuration Release
 mise exec -- task test:all
 ```
 
-`mise.toml` reads the SDK version from `global.json` and installs older SDKs in the same .NET root
+`mise.toml` reads the SDK version from `global.json` and installs the .NET 10 SDK in the same .NET root
 for the test matrix. Install sequentially with the configured `jobs = 1` to avoid SDK installer races.
 `mise.lock` pins resolved tool versions. The setup task restores npm, NuGet,
 local .NET tools, and the uv documentation environment. Keep existing Taskfiles as the command

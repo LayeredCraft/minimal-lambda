@@ -195,7 +195,7 @@ public class LambdaLifecycleContextTests
         CancellationToken cancellationToken)
     {
         // Arrange
-        const string expectedValue = "AWS_Lambda_dotnet8";
+        const string expectedValue = "AWS_Lambda_dotnet10";
         var stopwatch = new LifetimeStopwatch();
         var contextCore = new LambdaLifecycleContext.Core
         {
