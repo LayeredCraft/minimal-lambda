@@ -12,7 +12,8 @@
   <ItemGroup>
     <PackageReference Include="MinimalLambda" Version="$(CorePackageVersion)"
                       Condition="'$(CorePackageVersion)' != ''" />
-    <PackageReference Include="MinimalLambda.EventProcessing" Version="$(EventPackageVersion)" />
+    <PackageReference Include="MinimalLambda.EventProcessing" Version="$(EventPackageVersion)"
+                      Condition="'$(EventPackageVersion)' != ''" />
     <PackageReference Include="Amazon.Lambda.SQSEvents" Version="3.0.1" />
   </ItemGroup>
 </Project>
