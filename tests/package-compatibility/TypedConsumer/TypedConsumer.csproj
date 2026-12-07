@@ -14,6 +14,7 @@
     <PackageReference Include="MinimalLambda.DurableExecution" Version="$(DurablePackageVersion)"
                       Condition="'$(DurablePackageVersion)' != ''" />
     <PackageReference Include="Amazon.Lambda.DurableExecution" Version="2.2.0" />
-      <PackageReference Include="MinimalLambda.EventProcessing" Version="$(CorePackageVersion)" />
+      <PackageReference Include="MinimalLambda.EventProcessing" Version="$(CorePackageVersion)"
+                      Condition="'$(CorePackageVersion)' != ''" />
   </ItemGroup>
 </Project>

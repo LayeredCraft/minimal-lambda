@@ -86,11 +86,11 @@ Keep `MinimalLambda.Testing` version aligned with `MinimalLambda`.
 ## Project file basics
 
 Use the .NET 11 SDK and stable `LangVersion` `15.0` for the current source generator and
-interceptors. Older target frameworks remain supported; preview language mode is not required.
+interceptors. Target `net10.0` or `net11.0`. Preview language mode is not required.
 
 ```xml
 <PropertyGroup>
-  <TargetFramework>net8.0</TargetFramework>
+  <TargetFramework>net10.0</TargetFramework>
   <Nullable>enable</Nullable>
   <ImplicitUsings>enable</ImplicitUsings>
   <LangVersion>latest</LangVersion>

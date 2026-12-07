@@ -240,7 +240,7 @@ var lambda = builder.Build();
 
 **`InvalidOperationException: Unable to resolve service referenced by FromKeyedServicesAttribute`**
 
-Keyed services require .NET 8+ DI. Ensure you registered the keyed instance using `AddKeyed*` and that the key is a supported primitive, enum, `string`, `Type`, or `null`.
+Keyed services use the built-in DI container. Ensure you registered the keyed instance using `AddKeyed*` and that the key is a supported primitive, enum, `string`, `Type`, or `null`.
 
 ## Next Steps
 

@@ -408,7 +408,7 @@ For more complex rules implement `IValidatableObject` or add a custom validator.
 ## Troubleshooting
 
 **Configuration section not found** – Call `Exists()` on the section and ensure the file is copied to
-`bin/Release/net8.0/publish`.
+`bin/Release/net10.0/publish`.
 
 **`appsettings.json` missing in production** – Confirm `<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>` is set for each config file.
 

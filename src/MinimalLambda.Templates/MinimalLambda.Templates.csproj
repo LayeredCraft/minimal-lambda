@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <PackageId>MinimalLambda.Templates</PackageId>
     <Title>MinimalLambda Templates</Title>
     <Description>dotnet new templates for MinimalLambda AWS Lambda projects.</Description>
