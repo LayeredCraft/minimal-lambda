@@ -6,20 +6,27 @@ This guide walks you through installing `MinimalLambda` and configuring your pro
 
 Before you begin, ensure your development environment meets these requirements:
 
-| Requirement | Minimum | Recommended |
-| --- | --- | --- |
-| .NET SDK | 11.0.100 | Latest .NET 11 patch |
-| C# language version | 14 | 15.0 |
-| IDE | .NET 11 SDK support | Latest |
-| AWS CLI | 2.0+, optional | Latest |
+| Requirement         | Minimum             | Recommended                     |
+| ------------------- | ------------------- | ------------------------------- |
+| .NET SDK            | 10.0.100            | Latest .NET 10 or .NET 11 patch |
+| C# language version | 14                  | 15.0                            |
+| IDE                 | .NET 11 SDK support | Latest                          |
+| AWS CLI             | 2.0+, optional      | Latest                          |
 
 !!! note "Compiler requirement"
 
-    Use the .NET 11 SDK with C# 14 or later for the source generator and interceptors. The repository builds with stable C# 15; the libraries still include assets for older target frameworks.
+    Use the .NET 10 SDK or later with C# 14 or later for the source generator and interceptors. The
+    repository builds with the .NET 11 SDK and stable C# 15.
 
-The core packages include assets for `net8.0`, `net9.0`, `net10.0`, and `net11.0`.
+The core packages include assets for `net10.0` and `net11.0`.
 Use the stable .NET 11 SDK and Microsoft.Extensions 11.0.0 or later when targeting `net11.0`.
-Durable Execution currently targets `net10.0`.
+Durable Execution targets `net10.0`.
+
+!!! warning "Upgrading from .NET 8 or .NET 9"
+
+    Version 3.0.0 removes the `net8.0` and `net9.0` package assets. Change your project to
+    `net10.0` or `net11.0` before you upgrade. Version 2.x remains available for applications that
+    must stay on .NET 8 or .NET 9.
 
 ## Starting from a template
 
@@ -86,8 +93,8 @@ Open your `.csproj` file and ensure these properties are set:
     <!-- Lambda requires executable output -->
     <OutputType>Exe</OutputType>
 
-    <!-- Target .NET 8 or later -->
-    <TargetFramework>net8.0</TargetFramework>
+    <!-- Target .NET 10 or later -->
+    <TargetFramework>net10.0</TargetFramework>
 
     <!-- Use latest C# features (required for source generators) -->
     <LangVersion>latest</LangVersion>
@@ -129,7 +136,7 @@ Here's a complete, minimal `.csproj` file for a Lambda function:
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -245,7 +252,7 @@ Envelope packages provide type-safe, strongly-typed event handling for specific 
 **Solution**:
 
 1. Verify your .NET SDK version: `dotnet --version`
-2. Ensure it's .NET 8.0 or later
+2. Ensure it's .NET 10.0 or later
 3. Clean and rebuild: `dotnet clean && dotnet build`
 
 #### Missing OutputType

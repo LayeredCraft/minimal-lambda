@@ -7,8 +7,8 @@ jobs = 1
 dotnet.isolated = false
 
 [tools]
-# Keep the build SDK in global.json; older SDKs supply runtimes for the test matrix.
-dotnet = ["{{ read_json(path='global.json')['sdk']['version'] }}", "10", "9", "8"]
+# Keep the build SDK in global.json; the other SDK supplies the net10 runtime for the test matrix.
+dotnet = ["{{ read_json(path='global.json')['sdk']['version'] }}", "10"]
 node = "24"
 python = "3.13"
 uv = "latest"

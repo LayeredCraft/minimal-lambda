@@ -1,4 +1,3 @@
-#if MINIMALLAMBDA_DURABLE
 using AwesomeAssertions;
 using Microsoft.CodeAnalysis;
 
@@ -345,4 +344,3 @@ public class DurableHandlerEmitterTests
             .SourceText
             .ToString();
 }
-#endif

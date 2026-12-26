@@ -216,7 +216,7 @@ for filename, (package_id, version, kind) in expected.items():
             )
 
         if kind in {"core", "abstractions", "event"}:
-            assert_libs(names, package_id, ("net8.0", "net9.0", "net10.0", "net11.0"))
+            assert_libs(names, package_id, ("net10.0", "net11.0"))
         else:
             assert_libs(names, package_id, ("net10.0",))
 
@@ -250,7 +250,7 @@ for filename, (package_id, version, kind) in expected.items():
                 if aws.attrib.get("exclude") != "Build,Analyzers":
                     raise AssertionError(f"durable AWS dependency exclusion mismatch: {aws.attrib}")
         elif kind == "event":
-            if {group.attrib.get("targetFramework") for group in dependency_groups} != {"net8.0", "net9.0", "net10.0", "net11.0"}:
+            if {group.attrib.get("targetFramework") for group in dependency_groups} != {"net10.0", "net11.0"}:
                 raise AssertionError("event dependency TFMs mismatch")
             for group in dependency_groups:
                 dependencies = children(group, "dependency")
@@ -260,7 +260,7 @@ for filename, (package_id, version, kind) in expected.items():
                     raise AssertionError("event must propagate core analyzer assets to optional-only consumers")
         elif kind == "core":
             if {group.attrib.get("targetFramework") for group in dependency_groups} != {
-                "net8.0", "net9.0", "net10.0", "net11.0"
+                "net10.0", "net11.0"
             }:
                 raise AssertionError(f"{filename}: core dependency TFMs mismatch")
             for group in dependency_groups:
@@ -394,7 +394,7 @@ core_only_status=$?
 set -e
 [ "$core_only_status" -ne 0 ] || fail "core-only exposed event APIs"
 grep -q 'CS0234' "$LOGS/core-only-negative.log" || fail "core-only negative failed unexpectedly"
-for tfm in net8.0 net9.0 net11.0; do
+for tfm in net10.0 net11.0; do
   run_logged "build-event-$tfm" dotnet build "$EVENT" -c Release -f "$tfm" --no-restore /p:CorePackageVersion="$CORE_VERSION"
   assert_warning_free "$LOGS/build-event-$tfm.log"
 done

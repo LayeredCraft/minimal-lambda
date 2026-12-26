@@ -150,7 +150,7 @@ public class LambdaLifecycleContextFactoryTests
         // Arrange
         var configValues = new Dictionary<string, string?>
         {
-            { "AWS_EXECUTION_ENV", "AWS_Lambda_dotnet8" },
+            { "AWS_EXECUTION_ENV", "AWS_Lambda_dotnet10" },
         };
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(configValues).Build();
 
@@ -163,7 +163,7 @@ public class LambdaLifecycleContextFactoryTests
         var result = factory.Create(new Dictionary<string, object?>(), CancellationToken.None);
 
         // Assert
-        result.ExecutionEnvironment.Should().Be("AWS_Lambda_dotnet8");
+        result.ExecutionEnvironment.Should().Be("AWS_Lambda_dotnet10");
     }
 
     [Theory]
@@ -451,7 +451,7 @@ public class LambdaLifecycleContextFactoryTests
         var configValues = new Dictionary<string, string?>
         {
             { "AWS_REGION", "us-east-1" },
-            { "AWS_EXECUTION_ENV", "AWS_Lambda_dotnet8" },
+            { "AWS_EXECUTION_ENV", "AWS_Lambda_dotnet10" },
             { "AWS_LAMBDA_FUNCTION_NAME", "my-lambda-function" },
             { "AWS_LAMBDA_FUNCTION_MEMORY_SIZE", "1024" },
             { "AWS_LAMBDA_FUNCTION_VERSION", "$LATEST" },
@@ -472,7 +472,7 @@ public class LambdaLifecycleContextFactoryTests
 
         // Assert
         result.Region.Should().Be("us-east-1");
-        result.ExecutionEnvironment.Should().Be("AWS_Lambda_dotnet8");
+        result.ExecutionEnvironment.Should().Be("AWS_Lambda_dotnet10");
         result.FunctionName.Should().Be("my-lambda-function");
         result.FunctionMemorySize.Should().Be(1024);
         result.FunctionVersion.Should().Be("$LATEST");

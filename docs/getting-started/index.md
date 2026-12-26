@@ -13,7 +13,7 @@
 
 Before you begin, ensure you have:
 
-- **.NET 8 SDK or later** – [Download here](https://dotnet.microsoft.com/download)
+- **.NET 10 SDK or later** – [Download here](https://dotnet.microsoft.com/download)
 - **C# 11 or later** – Required for source generators and language features
 - **Basic AWS Lambda knowledge** – Understanding of Lambda concepts (functions, events, execution model)
 - **AWS Account** – For deploying and testing (optional for local development)

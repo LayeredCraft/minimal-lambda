@@ -7,23 +7,23 @@ guidelines and instructions for contributing.
 
 <!-- TOC -->
 
-* [Contributing to MinimalLambda](#contributing-to-minimal-lambda)
-  * [Table of Contents](#table-of-contents)
-  * [Code of Conduct](#code-of-conduct)
-  * [Getting Started](#getting-started)
-  * [Development Setup](#development-setup)
-  * [Code Formatting](#code-formatting)
-  * [Making Changes](#making-changes)
-  * [Commit Guidelines](#commit-guidelines)
-  * [Pull Request Process](#pull-request-process)
-  * [Code Style](#code-style)
-  * [Testing](#testing)
-  * [Documentation](#documentation)
-  * [Target Frameworks](#target-frameworks)
-  * [Central Package Management](#central-package-management)
-  * [CI/CD Integration](#cicd-integration)
-  * [Questions or Need Help?](#questions-or-need-help)
-  * [License](#license)
+- [Contributing to MinimalLambda](#contributing-to-minimal-lambda)
+  - [Table of Contents](#table-of-contents)
+  - [Code of Conduct](#code-of-conduct)
+  - [Getting Started](#getting-started)
+  - [Development Setup](#development-setup)
+  - [Code Formatting](#code-formatting)
+  - [Making Changes](#making-changes)
+  - [Commit Guidelines](#commit-guidelines)
+  - [Pull Request Process](#pull-request-process)
+  - [Code Style](#code-style)
+  - [Testing](#testing)
+  - [Documentation](#documentation)
+  - [Target Frameworks](#target-frameworks)
+  - [Central Package Management](#central-package-management)
+  - [CI/CD Integration](#cicd-integration)
+  - [Questions or Need Help?](#questions-or-need-help)
+  - [License](#license)
 
 <!-- TOC -->
 
@@ -63,7 +63,7 @@ mise run setup
 ```
 
 Review `mise.toml` before trusting it. The configuration installs the build SDK from `global.json`,
-.NET 8/9/10 SDKs for the test runtimes, Node.js, Python, uv, and Task. SDKs share one .NET root so
+.NET 10 and .NET 11 SDKs for the test runtimes, Node.js, Python, uv, and Task. SDKs share one .NET root so
 all test frameworks are available to the .NET 11 host. Tool installation runs sequentially to
 avoid concurrent SDK installers writing the same files. Resolved tool versions are recorded in
 `mise.lock` for Linux and macOS on x64/arm64, and Windows on x64.
@@ -101,7 +101,7 @@ with tool changes. Put machine-specific overrides in the ignored `mise.local.tom
 
 ### Manual setup
 
-Without mise, install the stable .NET 11 SDK, .NET 8/9/10 SDKs or their required runtimes, Node.js 24,
+Without mise, install the stable .NET 11 SDK, the .NET 10 SDK or its runtime, Node.js 24,
 Python 3.13, uv, Task, and Git. Then run:
 
 ```bash
@@ -114,7 +114,7 @@ task test:all
 ```
 
 The SDK includes both .NET and ASP.NET Core runtimes. When installing only runtimes, install both
-families for the older target frameworks. Exact SDK and tool versions are listed in `mise.lock`.
+families for both supported target frameworks. Exact SDK and tool versions are listed in `mise.lock`.
 
 ## Code Formatting
 
@@ -230,12 +230,14 @@ when using extension method syntax.
 ## Pull Request Process
 
 1. **Ensure your branch is up to date**:
+
    ```bash
    git fetch upstream
    git rebase upstream/main
    ```
 
 2. **Push to your fork**:
+
    ```bash
    git push origin your-branch-name
    ```
@@ -384,12 +386,12 @@ dotnet test --coverage --coverage-output-format cobertura
 
 ## Target Frameworks
 
-This project supports multiple .NET versions:
+This project supports two .NET versions:
 
-- **.NET 8.0** (supported)
-- **.NET 9.0** (supported)
 - **.NET 10.0** (supported)
 - **.NET 11.0** (primary target)
+
+The library packages stop at `net10.0` and `net11.0`. .NET 8 and .NET 9 are no longer supported.
 
 Build the repository with the stable .NET 11 SDK, version 11.0.100 or later, and C# 15.
 `task build:aot-check` validates Native AOT publishing on .NET 10 and .NET 11.
@@ -429,6 +431,6 @@ Ensure your changes pass all checks before requesting review.
 By contributing to this project, you agree that your contributions will be licensed under the same
 MIT License as the project.
 
----
+______________________________________________________________________
 
 **Thank you for contributing to MinimalLambda!** 🚀
