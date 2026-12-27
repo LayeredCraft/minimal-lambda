@@ -348,7 +348,14 @@ OLD="$CONSUMERS/OldCoreConsumer/OldCoreConsumer.csproj"
 AOT="$CONSUMERS/AotConsumer/AotConsumer.csproj"
 INVALID="$CONSUMERS/InvalidSignatureConsumer/InvalidSignatureConsumer.csproj"
 
-restore_consumer typed "$TYPED" "$CORE_VERSION"
+TYPED_WORKDIR="$PWD"
+# Select the SDK from inside the copied project, outside the repository's global.json.
+if [ -n "${PACKAGE_COMPAT_MINIMUM_SDK:-}" ]; then
+  TYPED_WORKDIR=$(dirname "$TYPED")
+  printf '{"sdk":{"version":"%s","rollForward":"disable"}}\n' \
+    "$PACKAGE_COMPAT_MINIMUM_SDK" > "$TYPED_WORKDIR/global.json"
+fi
+(cd "$TYPED_WORKDIR" && restore_consumer typed "$TYPED" "$CORE_VERSION")
 restore_consumer task "$TASK" "$CORE_VERSION"
 restore_consumer event-processor "$EVENT" "$CORE_VERSION"
 restore_consumer core-only "$CORE_ONLY" "$CORE_VERSION"
@@ -378,7 +385,7 @@ print("Positive consumers resolved exact synthetic versions from isolated cache.
 PY
 
 rm -rf "$CONSUMERS/TypedConsumer/obj/generated" "$CONSUMERS/TaskConsumer/obj/generated" "$CONSUMERS/EventProcessorConsumer/obj/generated"
-build_consumer typed "$TYPED"
+(cd "$TYPED_WORKDIR" && build_consumer typed "$TYPED")
 build_consumer task "$TASK"
 build_consumer event-processor "$EVENT" MinimalLambda.EventHandlers.g.cs
 assert_generated_once "$CONSUMERS/TypedConsumer" net10.0 MinimalLambda.EventHandlers.g.cs

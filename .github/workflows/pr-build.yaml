@@ -22,6 +22,8 @@ jobs:
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      PACKAGE_COMPAT_MINIMUM_SDK: 10.0.100
 
     steps:
       - uses: actions/checkout@v7
@@ -31,7 +33,9 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 11.0.x
+          dotnet-version: |
+            11.0.x
+            ${{ env.PACKAGE_COMPAT_MINIMUM_SDK }}
 
       - name: Restore dependencies
         run: dotnet restore MinimalLambda.sln
