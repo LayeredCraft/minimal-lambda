@@ -348,14 +348,18 @@ OLD="$CONSUMERS/OldCoreConsumer/OldCoreConsumer.csproj"
 AOT="$CONSUMERS/AotConsumer/AotConsumer.csproj"
 INVALID="$CONSUMERS/InvalidSignatureConsumer/InvalidSignatureConsumer.csproj"
 
-TYPED_WORKDIR="$PWD"
-# Select the SDK from inside the copied project, outside the repository's global.json.
-if [ -n "${PACKAGE_COMPAT_MINIMUM_SDK:-}" ]; then
-  TYPED_WORKDIR=$(dirname "$TYPED")
-  printf '{"sdk":{"version":"%s","rollForward":"disable"}}\n' \
-    "$PACKAGE_COMPAT_MINIMUM_SDK" > "$TYPED_WORKDIR/global.json"
-fi
-(cd "$TYPED_WORKDIR" && restore_consumer typed "$TYPED" "$CORE_VERSION")
+(
+  if [ -n "${PACKAGE_COMPAT_MINIMUM_SDK:-}" ]; then
+    # Select the SDK from the copied consumer, outside the repository's global.json.
+    cd "$CONSUMERS/TypedConsumer"
+    printf '{"sdk":{"version":"%s","rollForward":"disable"}}\n' \
+      "$PACKAGE_COMPAT_MINIMUM_SDK" > global.json
+  fi
+  restore_consumer typed "$TYPED" "$CORE_VERSION"
+  rm -rf "$CONSUMERS/TypedConsumer/obj/generated"
+  build_consumer typed "$TYPED"
+  assert_generated_once "$CONSUMERS/TypedConsumer" net10.0 MinimalLambda.EventHandlers.g.cs
+)
 restore_consumer task "$TASK" "$CORE_VERSION"
 restore_consumer event-processor "$EVENT" "$CORE_VERSION"
 restore_consumer core-only "$CORE_ONLY" "$CORE_VERSION"
@@ -384,11 +388,9 @@ for filename in sys.argv[4:]:
 print("Positive consumers resolved exact synthetic versions from isolated cache.")
 PY
 
-rm -rf "$CONSUMERS/TypedConsumer/obj/generated" "$CONSUMERS/TaskConsumer/obj/generated" "$CONSUMERS/EventProcessorConsumer/obj/generated"
-(cd "$TYPED_WORKDIR" && build_consumer typed "$TYPED")
+rm -rf "$CONSUMERS/TaskConsumer/obj/generated" "$CONSUMERS/EventProcessorConsumer/obj/generated"
 build_consumer task "$TASK"
 build_consumer event-processor "$EVENT" MinimalLambda.EventHandlers.g.cs
-assert_generated_once "$CONSUMERS/TypedConsumer" net10.0 MinimalLambda.EventHandlers.g.cs
 build_consumer core-only "$CORE_ONLY" MinimalLambda.InvocationHandlers.g.cs
 python3 - "$CONSUMERS/CoreOnlyConsumer/obj/project.assets.json" <<'PYCORE'
 import json, sys
