@@ -33,7 +33,7 @@
     <PackageVersion Include="Microsoft.CSharp" Version="4.7.0" />
     <!-- The packaged generator must load on .NET SDK 10.0.100 (Roslyn 5.0). -->
     <PackageVersion Include="Microsoft.CodeAnalysis" Version="[5.0.0, 5.1.0)" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="[5.0.0, 5.1.0)" />
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.SourceGenerators.Testing" Version="1.1.4" />
     <PackageVersion Include="NSubstitute.Analyzers.CSharp" Version="1.0.17" />
