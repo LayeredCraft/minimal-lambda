@@ -31,7 +31,10 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 11.0.x
+          dotnet-version: |
+            11.0.x
+            10.0.x
+          dotnet-quality: ga
 
       - name: Restore dependencies
         run: dotnet restore MinimalLambda.sln
@@ -57,6 +60,8 @@ jobs:
           --max-parallel-test-modules 1 -p:TestTfmsInParallel=false
 
       - name: Validate packed consumers
+        env:
+          PACKAGE_COMPAT_USE_DOTNET_10: "1"
         run: task build:package-compat
 
       - name: Test Runtime Async on .NET 11
