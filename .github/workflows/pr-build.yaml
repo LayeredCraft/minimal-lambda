@@ -22,8 +22,6 @@ jobs:
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    env:
-      PACKAGE_COMPAT_MINIMUM_SDK: 10.0.100
 
     steps:
       - uses: actions/checkout@v7
@@ -35,7 +33,8 @@ jobs:
         with:
           dotnet-version: |
             11.0.x
-            ${{ env.PACKAGE_COMPAT_MINIMUM_SDK }}
+            10.0.x
+          dotnet-quality: ga
 
       - name: Restore dependencies
         run: dotnet restore MinimalLambda.sln
@@ -61,6 +60,8 @@ jobs:
           --max-parallel-test-modules 1 -p:TestTfmsInParallel=false
 
       - name: Validate packed consumers
+        env:
+          PACKAGE_COMPAT_USE_DOTNET_10: "1"
         run: task build:package-compat
 
       - name: Test Runtime Async on .NET 11

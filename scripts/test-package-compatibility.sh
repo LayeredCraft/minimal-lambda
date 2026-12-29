@@ -349,11 +349,11 @@ AOT="$CONSUMERS/AotConsumer/AotConsumer.csproj"
 INVALID="$CONSUMERS/InvalidSignatureConsumer/InvalidSignatureConsumer.csproj"
 
 (
-  if [ -n "${PACKAGE_COMPAT_MINIMUM_SDK:-}" ]; then
-    # Select the SDK from the copied consumer, outside the repository's global.json.
+  if [ "${PACKAGE_COMPAT_USE_DOTNET_10:-0}" = "1" ]; then
+    # Select the latest stable .NET 10 SDK from outside the repository's global.json.
     cd "$CONSUMERS/TypedConsumer"
-    printf '{"sdk":{"version":"%s","rollForward":"disable"}}\n' \
-      "$PACKAGE_COMPAT_MINIMUM_SDK" > global.json
+    printf '%s\n' '{"sdk":{"version":"10.0.100","rollForward":"latestFeature","allowPrerelease":false}}' > global.json
+    run_logged typed-sdk dotnet --version
   fi
   restore_consumer typed "$TYPED" "$CORE_VERSION"
   rm -rf "$CONSUMERS/TypedConsumer/obj/generated"
