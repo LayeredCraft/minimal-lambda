@@ -46,15 +46,6 @@ updates:
       - dependency-name: "Microsoft.Extensions.Http"
         update-types:
           - "version-update:semver-major"
-      # Keep the generator and its tests compatible with the minimum build SDK.
-      - dependency-name: "Microsoft.CodeAnalysis"
-        update-types:
-          - "version-update:semver-major"
-          - "version-update:semver-minor"
-      - dependency-name: "Microsoft.CodeAnalysis.CSharp"
-        update-types:
-          - "version-update:semver-major"
-          - "version-update:semver-minor"
 
   - package-ecosystem: "github-actions"
     directory: "/"
