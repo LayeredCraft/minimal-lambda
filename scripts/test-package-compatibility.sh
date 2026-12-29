@@ -245,7 +245,7 @@ for filename, (package_id, version, kind) in expected.items():
                 if minimal.attrib.get("exclude") != "Build,Analyzers":
                     raise AssertionError(f"durable core dependency exclusion mismatch: {minimal.attrib}")
                 aws = by_id["Amazon.Lambda.DurableExecution"]
-                if aws.attrib.get("version") != "2.2.0":
+                if aws.attrib.get("version") != "2.3.0":
                     raise AssertionError(f"durable AWS dependency version mismatch: {aws.attrib}")
                 if aws.attrib.get("exclude") != "Build,Analyzers":
                     raise AssertionError(f"durable AWS dependency exclusion mismatch: {aws.attrib}")
@@ -348,7 +348,18 @@ OLD="$CONSUMERS/OldCoreConsumer/OldCoreConsumer.csproj"
 AOT="$CONSUMERS/AotConsumer/AotConsumer.csproj"
 INVALID="$CONSUMERS/InvalidSignatureConsumer/InvalidSignatureConsumer.csproj"
 
-restore_consumer typed "$TYPED" "$CORE_VERSION"
+(
+  if [ "${PACKAGE_COMPAT_USE_DOTNET_10:-0}" = "1" ]; then
+    # Select the latest stable .NET 10 SDK from outside the repository's global.json.
+    cd "$CONSUMERS/TypedConsumer"
+    printf '%s\n' '{"sdk":{"version":"10.0.100","rollForward":"latestFeature","allowPrerelease":false}}' > global.json
+    run_logged typed-sdk dotnet --version
+  fi
+  restore_consumer typed "$TYPED" "$CORE_VERSION"
+  rm -rf "$CONSUMERS/TypedConsumer/obj/generated"
+  build_consumer typed "$TYPED"
+  assert_generated_once "$CONSUMERS/TypedConsumer" net10.0 MinimalLambda.EventHandlers.g.cs
+)
 restore_consumer task "$TASK" "$CORE_VERSION"
 restore_consumer event-processor "$EVENT" "$CORE_VERSION"
 restore_consumer core-only "$CORE_ONLY" "$CORE_VERSION"
@@ -377,11 +388,9 @@ for filename in sys.argv[4:]:
 print("Positive consumers resolved exact synthetic versions from isolated cache.")
 PY
 
-rm -rf "$CONSUMERS/TypedConsumer/obj/generated" "$CONSUMERS/TaskConsumer/obj/generated" "$CONSUMERS/EventProcessorConsumer/obj/generated"
-build_consumer typed "$TYPED"
+rm -rf "$CONSUMERS/TaskConsumer/obj/generated" "$CONSUMERS/EventProcessorConsumer/obj/generated"
 build_consumer task "$TASK"
 build_consumer event-processor "$EVENT" MinimalLambda.EventHandlers.g.cs
-assert_generated_once "$CONSUMERS/TypedConsumer" net10.0 MinimalLambda.EventHandlers.g.cs
 build_consumer core-only "$CORE_ONLY" MinimalLambda.InvocationHandlers.g.cs
 python3 - "$CONSUMERS/CoreOnlyConsumer/obj/project.assets.json" <<'PYCORE'
 import json, sys
