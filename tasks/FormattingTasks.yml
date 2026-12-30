@@ -21,7 +21,7 @@ tasks:
           --profile="Built-in: Reformat Code" \
           --verbosity=FATAL \
           --no-build \
-          --exclude="**.props"
+          --exclude="**.props;tests/MinimalLambda.SourceGenerators.UnitTests/Snapshots/*.verified.cs"
       - echo "✅ CleanupCode completed successfully!"
 
   csharpier:
