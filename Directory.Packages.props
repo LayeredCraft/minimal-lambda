@@ -28,17 +28,17 @@
     <PackageVersion Include="Microsoft.AspNetCore.Hosting.Abstractions" Version="2.3.15" />
     <PackageVersion Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.15" />
     <PackageVersion Include="Microsoft.AspNetCore.Routing" Version="2.3.15" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.10" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions"
+                    Version="10.0.10" />
     <!-- Source Gen Libraries -->
-    <PackageVersion Include="Microsoft.CSharp" Version="4.7.0" />
     <!-- The packaged generator must load on .NET SDK 10.0.100 (Roslyn 5.0). -->
     <PackageVersion Include="Microsoft.CodeAnalysis" Version="[5.0.0, 5.1.0)" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="[5.0.0, 5.1.0)" />
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.SourceGenerators.Testing" Version="1.1.4" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.SourceGenerators.Testing"
+                    Version="1.1.4" />
     <PackageVersion Include="NSubstitute.Analyzers.CSharp" Version="1.0.17" />
     <PackageVersion Include="PolySharp" Version="1.17.1" />
-    <PackageVersion Include="Scriban" Version="7.7.0" />
     <!-- OTEL Libraries -->
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <!-- Testing Libraries -->

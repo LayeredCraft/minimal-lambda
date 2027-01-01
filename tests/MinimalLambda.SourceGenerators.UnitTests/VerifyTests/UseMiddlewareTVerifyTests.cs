@@ -437,4 +437,34 @@ public class UseMiddlewareTVerifyTests
                 public async ValueTask DisposeAsync() { }
             }
             """);
+
+    [Fact]
+    public async Task Test_MiddlewareClass_MultipleMiddlewareCalls() =>
+        await GeneratorTestHelpers.Verify(
+            """
+            using System;
+            using System.Threading.Tasks;
+            using Microsoft.Extensions.Hosting;
+            using MinimalLambda;
+            using MinimalLambda.Builder;
+
+            var builder = LambdaApplication.CreateBuilder();
+
+            await using var lambda = builder.Build();
+
+            lambda.UseMiddleware<DisposableMiddleware>();
+            lambda.UseMiddleware<SimpleMiddleware>();
+
+            internal class DisposableMiddleware : ILambdaMiddleware, IDisposable
+            {
+                public Task InvokeAsync(ILambdaInvocationContext context, LambdaInvocationDelegate next) => next(context);
+
+                public void Dispose() { }
+            }
+
+            internal class SimpleMiddleware : ILambdaMiddleware
+            {
+                public Task InvokeAsync(ILambdaInvocationContext context, LambdaInvocationDelegate next) => next(context);
+            }
+            """);
 }
