@@ -105,8 +105,7 @@ Validate tests and AOT publishing in both modes before changing the default.
 - syntax providers: `SyntaxProviders/`
 - models: `Models/Handlers/`, `Models/Middleware/`
 - diagnostics: `Diagnostics/`
-- emitters: `Emitters/`
-- templates: search for `.scriban`
+- generated code: C# emitters in `src/MinimalLambda.SourceGenerators/Emitters/`
 - tests/snapshots: `tests/MinimalLambda.SourceGenerators.UnitTests/`
 
 Generator responsibilities include:

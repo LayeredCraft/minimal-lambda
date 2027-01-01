@@ -462,4 +462,22 @@ public class ExpressionLambdaVerifyTests
                 string? GetMessage();
             }
             """);
+
+    [Fact]
+    public async Task Test_ExpressionLambda_MultipleMapHandlers() =>
+        await GeneratorTestHelpers.Verify(
+            """
+            using System.Threading.Tasks;
+            using MinimalLambda;
+            using MinimalLambda.Builder;
+            using Microsoft.Extensions.Hosting;
+
+            var builder = LambdaApplication.CreateBuilder();
+            var lambda = builder.Build();
+
+            lambda.MapHandler(() => "first");
+            lambda.MapHandler(() => "second");
+
+            await lambda.RunAsync();
+            """);
 }
